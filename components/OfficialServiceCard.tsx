@@ -5,6 +5,7 @@ import {
   FileText,
   Fingerprint,
   PencilLine,
+  Printer,
   RefreshCw,
   Search
 } from "lucide-react";
@@ -44,6 +45,13 @@ const content: Record<Locale, Partial<Record<GuideSlug, {
       title: "Check your NID application status",
       description: "Use your Request Number (RSN) or National Identity Number (NIN) on the government portal only.",
       action: "Open Status Check",
+      service: "Secure government portal · Citizen Portal"
+    },
+    "not-printed": {
+      eyebrow: "OFFICIAL CARD STATUS",
+      title: "Check whether your NID card has been printed",
+      description: "Use your RSN or NIN on the department's Citizen Portal. The portal is the official source for your application status.",
+      action: "Check Card Status",
       service: "Secure government portal · Citizen Portal"
     },
     enid: {
@@ -118,6 +126,13 @@ const content: Record<Locale, Partial<Record<GuideSlug, {
       action: "Status Check खोल्नुहोस्",
       service: "सरकारी पोर्टल · Citizen Portal"
     },
+    "not-printed": {
+      eyebrow: "आधिकारिक कार्ड अवस्था",
+      title: "तपाईंको NID कार्ड छापिएको छ कि छैन जाँच्नुहोस्",
+      description: "आफ्नो RSN वा NIN प्रयोग गरी विभागको Citizen Portal मा छपाइ अवस्था जाँच्नुहोस्।",
+      action: "कार्डको अवस्था जाँच्नुहोस्",
+      service: "सरकारी सुरक्षित पोर्टल · Citizen Portal"
+    },
     enid: {
       eyebrow: "आधिकारिक डिजिटल परिचयपत्र",
       title: "आफ्नो eNID डाउनलोड गर्नुहोस्",
@@ -168,6 +183,7 @@ const icons = {
   documents: FileText,
   "how-to-apply": ClipboardList,
   status: Search,
+  "not-printed": Printer,
   enid: Download,
   duplicate: RefreshCw,
   correction: PencilLine,

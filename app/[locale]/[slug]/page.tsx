@@ -16,6 +16,7 @@ const slugs: GuideSlug[] = [
   "pre-enrolment",
   "how-to-apply",
   "status",
+  "not-printed",
   "enid",
   "duplicate",
   "correction",

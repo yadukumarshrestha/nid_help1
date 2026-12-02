@@ -31,6 +31,19 @@ const checklistCopy: Record<Locale, Partial<Record<GuideSlug, ChecklistCopy>>> =
         "I will follow the official result or contact the department if more help is needed."
       ]
     },
+    "not-printed": {
+      title: "While waiting for your NID card to be printed",
+      intro: "Use the official status service and keep your application information private. There is no published universal printing timeline in this guide.",
+      items: [
+        "I have my Request Number (RSN) or National Identity Number (NIN).",
+        "I will check the status only on the official Citizen Portal.",
+        "I have checked the exact status displayed by the government portal.",
+        "The mobile number I gave during enrolment is active and I can receive SMS.",
+        "If the status remains unchanged for a long time, I will contact the enrolment office where I completed biometrics.",
+        "I will collect the card from my enrolment location after receiving the printing SMS.",
+        "I will not pay a replacement fee for a card that has not yet been issued."
+      ]
+    },
     enid: {
       title: "What to prepare before downloading eNID",
       intro: "The official portal asks for citizenship details. Keep them with you, but enter them only on the government website.",
@@ -109,6 +122,19 @@ const checklistCopy: Record<Locale, Partial<Record<GuideSlug, ChecklistCopy>>> =
         "सरकारी पोर्टलमा देखिने CAPTCHA पूरा गर्न सक्छु।",
         "वेबसाइटको ठेगाना citizenportal.donidcr.gov.np हो भनेर जाँचेको छु।",
         "नतिजाअनुसार सरकारी निर्देशन पालना गर्नेछु वा विभागसँग सम्पर्क गर्नेछु।"
+      ]
+    },
+    "not-printed": {
+      title: "NID कार्ड छापिने प्रतीक्षामा",
+      intro: "सरकारी पोर्टलबाट status जाँच्नुहोस् र आवेदन विवरण सुरक्षित राख्नुहोस्। सबैका लागि लागू हुने निश्चित छपाइ समयसीमा यहाँ अनुमान गरिएको छैन।",
+      items: [
+        "Request Number (RSN) वा National Identity Number (NIN) उपलब्ध छ।",
+        "Status आधिकारिक Citizen Portal मा मात्र जाँच्नेछु।",
+        "सरकारी पोर्टलमा देखिएको status ध्यान दिएर पढेको छु।",
+        "दर्ता गर्दा दिएको मोबाइल नम्बर चालु छ र SMS प्राप्त गर्न सक्छु।",
+        "लामो समयसम्म status नबदलिए बायोमेट्रिक दिएको दर्ता कार्यालयमा सम्पर्क गर्नेछु।",
+        "छपाइ भएको SMS आएपछि दर्ता गराएको स्थानबाट कार्ड लिनेछु।",
+        "कार्ड जारी नै नभएको अवस्थामा प्रतिलिपि दस्तुर तिर्नेछैन।"
       ]
     },
     enid: {
