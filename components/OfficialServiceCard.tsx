@@ -5,6 +5,7 @@ import {
   FileText,
   Fingerprint,
   PencilLine,
+  Printer,
   RefreshCw,
   Search
 } from "lucide-react";
@@ -182,6 +183,7 @@ const icons = {
   documents: FileText,
   "how-to-apply": ClipboardList,
   status: Search,
+  "not-printed": Printer,
   enid: Download,
   duplicate: RefreshCw,
   correction: PencilLine,
