@@ -6,6 +6,7 @@ export type GuideSlug =
   | "pre-enrolment"
   | "how-to-apply"
   | "status"
+  | "not-printed"
   | "enid"
   | "duplicate"
   | "correction"
@@ -97,6 +98,7 @@ export const taskCards: Record<Locale, { slug: GuideSlug; title: string; descrip
   ne: [
     { slug: "pre-enrolment", title: "पहिलो पटक NID बनाउँदै", description: "अनलाइन फारामदेखि बायोमेट्रिक दर्तासम्मको प्रक्रिया।", tag: "नयाँ दर्ता" },
     { slug: "status", title: "आवेदनको अवस्था हेर्न", description: "आवेदन नम्बर वा NID नम्बरबाट सरकारी पोर्टलमा जाँच गर्नुहोस्।", tag: "आवेदन जाँच" },
+    { slug: "not-printed", title: "कार्ड अझै छापिएको छैन", description: "Status जाँच्नुहोस् र कार्ड छापिन बाँकी हुँदा के गर्ने बुझ्नुहोस्।", tag: "कार्ड छपाइ" },
     { slug: "enid", title: "eNID डाउनलोड गर्न", description: "डिजिटल परिचयपत्र कहाँबाट र कसरी प्राप्त गर्ने।", tag: "डिजिटल कार्ड" },
     { slug: "duplicate", title: "कार्ड हरायो वा बिग्रियो", description: "प्रतिलिपि लिनुपर्ने प्रक्रिया र शुल्कबारे बुझ्नुहोस्।", tag: "प्रतिलिपि" },
     { slug: "correction", title: "विवरण सच्याउन", description: "नाम, ठेगाना वा अन्य विवरणमा त्रुटि भए के गर्ने।", tag: "सच्याउने" },
@@ -105,6 +107,7 @@ export const taskCards: Record<Locale, { slug: GuideSlug; title: string; descrip
   en: [
     { slug: "pre-enrolment", title: "Applying for the first time", description: "From the online form to in-person biometric enrolment.", tag: "New enrolment" },
     { slug: "status", title: "Checking application status", description: "Use the official portal to check with your request or NID number.", tag: "Status" },
+    { slug: "not-printed", title: "My card has not been printed", description: "Check the status and learn what to do while waiting for printing.", tag: "Printing" },
     { slug: "enid", title: "Downloading eNID", description: "Where to find and download your digital identity card.", tag: "Digital card" },
     { slug: "duplicate", title: "Lost or damaged card", description: "Understand the replacement process and current fee information.", tag: "Replacement" },
     { slug: "correction", title: "Correcting your details", description: "What to do when your name, address or other details are incorrect.", tag: "Correction" },
@@ -117,6 +120,7 @@ export const finderOptions: Record<Locale, { id: string; label: string; descript
     { id: "new", label: "अहिलेसम्म दर्ता गरेको छैन", description: "पहिलो पटक राष्ट्रिय परिचयपत्र बनाउनुपर्छ।", href: "/ne/pre-enrolment" },
     { id: "documents", label: "कुन कागजात चाहिन्छ?", description: "आफ्नो अवस्थाअनुसार आवश्यक सक्कल प्रमाणपत्रको सूची हेर्नुहोस्।", href: "/ne/documents" },
     { id: "waiting", label: "दर्ता गरिसकेको छु", description: "आवेदन वा राष्ट्रिय परिचय नम्बरको अवस्था जाँच गर्नुपर्छ।", href: "/ne/status" },
+    { id: "not-printed", label: "दर्ता गरिसकेँ, कार्ड छापिएको छैन", description: "कार्डको छपाइ अवस्था जाँच्ने र ढिला भए के गर्ने बुझ्ने।", href: "/ne/not-printed" },
     { id: "digital", label: "eNID डाउनलोड गर्न", description: "आफ्नो डिजिटल परिचयपत्र सरकारी पोर्टलबाट प्राप्त गर्नुहोस्।", href: "/ne/enid" },
     { id: "lost", label: "कार्ड हरायो वा बिग्रियो", description: "प्रतिलिपि लिनुपर्ने प्रक्रिया र शुल्क बुझ्नुहोस्।", href: "/ne/duplicate" },
     { id: "correction", label: "विवरण सच्याउन", description: "नाम, ठेगाना वा अन्य विवरणमा त्रुटि छ।", href: "/ne/correction" }
@@ -125,6 +129,7 @@ export const finderOptions: Record<Locale, { id: string; label: string; descript
     { id: "new", label: "I have not enrolled yet", description: "I need to apply for my first National ID.", href: "/en/pre-enrolment" },
     { id: "documents", label: "What documents do I need?", description: "See the original documents required for your situation.", href: "/en/documents" },
     { id: "waiting", label: "I have already enrolled", description: "I need to check my request or National Identity Number status.", href: "/en/status" },
+    { id: "not-printed", label: "I enrolled, but my card is not printed", description: "Check printing status and find out what to do while waiting.", href: "/en/not-printed" },
     { id: "digital", label: "I need to download eNID", description: "Get your digital identity card through the official portal.", href: "/en/enid" },
     { id: "lost", label: "My card is lost or damaged", description: "Understand the replacement process and fee.", href: "/en/duplicate" },
     { id: "correction", label: "I need to correct my details", description: "There is an error in my name, address or other details.", href: "/en/correction" }
@@ -235,6 +240,22 @@ export const guides: Record<Locale, Record<GuideSlug, Guide>> = {
       officialLabel: "सरकारी Status Check खोल्नुहोस्",
       officialUrl: OFFICIAL.statusNe,
       reminder: "NID Help ले सरकारी अभिलेखमा पहुँच गर्दैन। आफ्नो आवेदन नम्बर, NID नम्बर वा QR यहाँ पठाउनु हुँदैन।"
+    },
+    "not-printed": {
+      eyebrow: "कार्ड छपाइको अवस्था",
+      title: "तपाईंको राष्ट्रिय परिचयपत्र कार्ड अझै छापिएको छैन?",
+      description: "बायोमेट्रिक दर्ता पूरा गरेपछि कार्ड नआएको अवस्थामा status जाँच्ने र सही कार्यालयसँग बुझ्ने तरिका।",
+      answerTitle: "पहिले आधिकारिक status जाँच्नुहोस्",
+      answer: "कार्ड छापिने प्रक्रिया बाँकी हुन सक्छ। विभागको FAQ अनुसार कार्ड छापिएपछि तपाईंको मोबाइलमा छपाइ भएको र संकलन गर्न आउने SMS पठाइन्छ। SMS आएपछि विवरण दर्ता गराएको स्थानबाट कार्ड लिनुपर्छ।",
+      sections: [
+        { title: "१. अनलाइनबाट छपाइ अवस्था जाँच्नुहोस्", items: ["आधिकारिक Citizen Portal को NID Card Status पेज खोल्नुहोस्।", "आफ्नो Request Number (RSN) वा National Identity Number (NIN) मध्ये उपलब्ध नम्बर प्रयोग गर्नुहोस्।", "आवश्यक विवरण र CAPTCHA सरकारी पोर्टलमा मात्र प्रविष्ट गर्नुहोस्।", "स्क्रिनमा देखिएको status जस्ताको तस्तै पढ्नुहोस्; NID Help ले सरकारी अभिलेख हेर्न सक्दैन।"] },
+        { title: "२. कार्ड छापिएको छैन वा प्रक्रिया बाँकी देखिएमा", items: ["अहिले नै कार्ड हराएको/बिग्रिएको प्रतिलिपि सेवाका लागि आवेदन नदिनुहोस्।", "दर्ता गर्दा दिएको मोबाइल नम्बर चालु राख्नुहोस् र विभागबाट आउने SMS जाँचिरहनुहोस्।", "आफ्नो RSN सुरक्षित राख्नुहोस्; सार्वजनिक पोस्ट वा अनधिकृत व्यक्तिलाई नपठाउनुहोस्।", "विभागले तोकेको निश्चित छपाइ समयसीमा प्रकाशित गरेको पुष्टि नभएसम्म कुनै निश्चित दिनमा कार्ड आउँछ भनेर अनुमान नगर्नुहोस्।"] },
+        { title: "३. लामो समयसम्म status परिवर्तन नभएमा", body: "बायोमेट्रिक विवरण दिएको दर्ता कार्यालयमा सम्पर्क गरी आफ्नो आवेदन अभिलेखको अवस्था बुझ्नुहोस्। आवश्यक परे DoNIDCR को आधिकारिक सहायता माध्यमबाट सोध्नुहोस्। विभागको FAQ मा राष्ट्रिय परिचयपत्रसम्बन्धी जानकारीका लागि ०१-५९७०४४९ कल सेन्टर उल्लेख छ; सम्पर्क गर्नुअघि आधिकारिक वेबसाइटमा नम्बर पुनः पुष्टि गर्नुहोस्।" },
+        { title: "४. कार्ड छापिएको SMS आएपछि", body: "SMS मा आएको निर्देशन पढ्नुहोस् र विवरण दर्ता गराएको स्थानबाट कार्ड संकलन गर्नुहोस्। विभागको FAQ अनुसार कार्ड वितरण गर्दा जैविक विवरण प्रमाणित गर्न सम्बन्धित व्यक्ति स्वयं उपस्थित हुनुपर्छ।" }
+      ],
+      officialLabel: "आधिकारिक NID Status जाँच्नुहोस्",
+      officialUrl: OFFICIAL.statusNe,
+      reminder: "कार्ड अहिलेसम्म जारी/छापिएको छैन भने प्रतिलिपि दस्तुर भुक्तानी नगर्नुहोस्। प्रतिलिपि सेवा हराएको, नासिएको वा बिग्रिएको जारी कार्डका लागि हो।"
     },
     enid: {
       eyebrow: "डिजिटल परिचयपत्र",
@@ -377,6 +398,22 @@ export const guides: Record<Locale, Record<GuideSlug, Guide>> = {
       officialLabel: "Open official Status Check",
       officialUrl: OFFICIAL.statusEn,
       reminder: "NID Help cannot access government records. Never send your application number, NID number or QR receipt to this website."
+    },
+    "not-printed": {
+      eyebrow: "CARD PRINTING STATUS",
+      title: "Has your National Identity Card not been printed yet?",
+      description: "What to do after biometric enrolment when your physical NID card has not arrived.",
+      answerTitle: "Check the official status first",
+      answer: "Your card may still be awaiting the printing stage. The department FAQ says an SMS is sent to your mobile number after the card is printed. Once you receive that message, collect the card from the place where you completed enrolment.",
+      sections: [
+        { title: "1. Check the printing status online", items: ["Open the official Citizen Portal NID Card Status page.", "Use your Request Number (RSN) or National Identity Number (NIN), whichever you have.", "Enter the requested number and CAPTCHA on the government portal only.", "Read the exact status shown. NID Help cannot view government records or interpret your personal application."] },
+        { title: "2. If the card is not printed or the process is still in progress", items: ["Do not use the lost/damaged-card replacement service for a card that has not yet been issued.", "Keep the mobile number you provided during enrolment active and watch for the department's SMS.", "Keep your RSN safe. Do not post it publicly or share it with unofficial intermediaries.", "Do not rely on an estimated printing date unless the department has officially announced one for your application or location."] },
+        { title: "3. If the status does not change for a long time", body: "Contact the enrolment office where you completed biometrics and ask them to review your application record. You can also use DoNIDCR's official support channels. The department FAQ lists 01-5970449 as a call-centre number for National ID questions; reconfirm the number on the official website before calling." },
+        { title: "4. After you receive the printing SMS", body: "Read the message and collect the card from the place where you completed enrolment. The department FAQ says the card holder must be present so biometric details can be verified during collection." }
+      ],
+      officialLabel: "Check official NID card status",
+      officialUrl: OFFICIAL.statusEn,
+      reminder: "Do not pay the replacement fee for a card that has not yet been issued. The replacement service is for an issued card that has been lost, destroyed or damaged."
     },
     enid: {
       eyebrow: "DIGITAL IDENTITY",
